@@ -17,9 +17,12 @@ public class SignUp {
 
 	@PostMapping("/signup")
 	ResponseEntity<String> signup(@RequestBody UserModel user) {
-		userService.saveUser(user);
-		return ResponseEntity.status(HttpStatus.CREATED).body("User Created");
+		boolean flag = userService.saveUser(user);
+		if (flag) {
+			return ResponseEntity.status(HttpStatus.CREATED).body("User Created");
+		} else {
+
+			return ResponseEntity.badRequest().build();
+		}
 	}
-
-
 }
