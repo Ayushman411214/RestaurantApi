@@ -23,8 +23,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 		}
 
 		return User.withUsername(user.getUserName())
-				.password(user.getPassword()).
-				roles(user.getRoles().toString()).
-				build();
+				.password(user.getPassword())
+				.roles(user.getRoles().toString())
+				.build();
 	}
 }
